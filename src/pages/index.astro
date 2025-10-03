@@ -1,11 +1,86 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import ExampleCard from '../components/ExampleCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const features = [
+  {
+    icon: '💭',
+    title: 'Dream It Up',
+    description: 'Let your imagination run wild with your creative ideas.',
+    bgColor: 'bg-vibe-purple'
+  },
+  {
+    icon: '🤖',
+    title: 'AI Does the Rest',
+    description: 'Our AI helpers turn your ideas into real applications.',
+    bgColor: 'bg-vibe-pink'
+  },
+  {
+    icon: '🚀',
+    title: 'Launch Your Idea',
+    description: 'Share your creation with the world in just a few clicks.',
+    bgColor: 'bg-vibe-blue'
+  }
+];
+
+const examples = [
+  {
+    title: 'The Perfect Plant Waterer',
+    description: 'An AI-powered system that knows exactly when your plants need water.',
+    bgColor: 'bg-vibe-green'
+  },
+  {
+    title: 'Mood Music Mixer',
+    description: 'Creates the perfect playlist based on your current mood and activity.',
+    bgColor: 'bg-vibe-yellow'
+  }
+];
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Vibe Coding - Let's Build Magic with AI!" description="Welcome to Vibe Coding, where we turn your wildest ideas into fun and useful applications with the power of AI.">
+  <HeroSection />
+  
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">
+        How Vibe Coding Works
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <FeatureCard 
+            icon={feature.icon}
+            title={feature.title}
+            description={feature.description}
+            bgColor={feature.bgColor}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">
+        Featured Projects
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {examples.map((example) => (
+          <ExampleCard 
+            title={example.title}
+            description={example.description}
+            bgColor={example.bgColor}
+          />
+        ))}
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="/examples" class="btn-primary inline-block">
+          See More Examples
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

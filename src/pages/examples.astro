@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExampleCard from '../components/ExampleCard.astro';
+
+const examples = [
+  {
+    title: 'The Perfect Plant Waterer',
+    description: 'An AI-powered system that knows exactly when your plants need water. Never overwater or underwater again!',
+    bgColor: 'bg-vibe-green'
+  },
+  {
+    title: 'Mood Music Mixer',
+    description: 'Creates the perfect playlist based on your current mood and activity. Music that matches your vibe!',
+    bgColor: 'bg-vibe-yellow'
+  },
+  {
+    title: 'Recipe Randomizer',
+    description: 'Tells you what to cook based on what\'s in your fridge. No more "what\'s for dinner?" stress!',
+    bgColor: 'bg-vibe-purple'
+  },
+  {
+    title: 'Pet Translator',
+    description: 'AI that interprets your pet\'s behavior and tells you what they might be feeling or needing.',
+    bgColor: 'bg-vibe-pink'
+  },
+  {
+    title: 'Dream Journal Analyzer',
+    description: 'Records and analyzes your dreams to find patterns and meanings. Unlock your subconscious!',
+    bgColor: 'bg-vibe-blue'
+  },
+  {
+    title: 'Personal Style Assistant',
+    description: 'Suggests outfits based on the weather, your schedule, and your personal style preferences.',
+    bgColor: 'bg-vibe-orange'
+  }
+];
+---
+<BaseLayout title="Vibe Coding Examples" description="Check out these fun and useful applications created with Vibe Coding.">
+  <section class="py-16 bg-gradient-to-br from-vibe-purple via-vibe-pink to-vibe-blue text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">
+        Project Gallery
+      </h1>
+      <p class="text-xl max-w-3xl mx-auto opacity-90">
+        Check out these amazing projects created with Vibe Coding. Each one started as a simple idea and came to life with the help of AI.
+      </p>
+    </div>
+  </section>
+  
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {examples.map((example) => (
+          <ExampleCard 
+            title={example.title}
+            description={example.description}
+            bgColor={example.bgColor}
+          />
+        ))}
+      </div>
+      
+      <div class="text-center mt-16">
+        <h2 class="text-3xl font-bold mb-4 text-gray-800">Ready to Create Your Own?</h2>
+        <p class="text-lg mb-8 text-gray-600 max-w-2xl mx-auto">
+          Join the Vibe Coding community and start turning your ideas into reality. No coding experience required!
+        </p>
+        <a href="/" class="btn-primary inline-block">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

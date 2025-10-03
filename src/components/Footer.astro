@@ -1,0 +1,38 @@
+---
+const socialLinks = [
+  { name: 'Twitter', href: '#', icon: 'twitter' },
+  { name: 'GitHub', href: '#', icon: 'github' },
+  { name: 'Instagram', href: '#', icon: 'instagram' },
+];
+---
+<footer class="bg-gradient-to-r from-vibe-blue to-vibe-green text-white py-8">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col md:flex-row justify-between items-center">
+      <div class="mb-4 md:mb-0">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+            <span class="text-vibe-blue font-bold">V</span>
+          </div>
+          <span class="text-xl font-bold">Vibe Coding</span>
+        </div>
+        <p class="mt-2 text-sm opacity-80">Turning ideas into magic with AI</p>
+      </div>
+      
+      <div class="flex space-x-4">
+        {socialLinks.map((link) => (
+          <a 
+            href={link.href} 
+            class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-colors duration-300"
+            aria-label={link.name}
+          >
+            <span class="font-bold">{link.icon.charAt(0).toUpperCase()}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    
+    <div class="mt-8 text-center text-sm opacity-70">
+      <p>&copy; {new Date().getFullYear()} Vibe Coding. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
